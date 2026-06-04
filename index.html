@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pancha Phutana Rasoi — Chikkanayakanahalli, Bangalore</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Josefin+Sans:wght@300;400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron: #E8621A;
+  --saffron-light: #FDF0E8;
+  --saffron-dark: #B84D12;
+  --turmeric: #D4A017;
+  --turmeric-light: #FDF6E3;
+  --leaf: #2D6A2D;
+  --leaf-light: #E8F3E8;
+  --ink: #1A1208;
+  --cream: #FAF6EF;
+  --cream2: #F2EBE0;
+  --line: rgba(26,18,8,0.1);
+  --white: #FFFFFF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Josefin Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(232,98,26,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(212,160,23,0.1) 0%, transparent 50%),
+    repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.01) 40px, rgba(255,255,255,0.01) 41px);
+  pointer-events: none;
+}
+
+.hero-mandala {
+  position: absolute;
+  right: -80px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 500px;
+  height: 500px;
+  opacity: 0.04;
+  background: conic-gradient(from 0deg, var(--saffron), var(--turmeric), var(--saffron), var(--turmeric), var(--saffron));
+  border-radius: 50%;
+  animation: rotateSlow 60s linear infinite;
+}
+@keyframes rotateSlow { to { transform: translateY(-50%) rotate(360deg); } }
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+  border-bottom: 0.5px solid rgba(255,255,255,0.08);
+  position: relative;
+  z-index: 10;
+}
+.nav-logo {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 18px;
+  color: var(--saffron);
+  letter-spacing: 0.05em;
+}
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--saffron); }
+.nav-order-btn {
+  background: var(--saffron);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+.nav-order-btn:hover { background: var(--saffron-dark); }
+
+.hero-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 48px 80px;
+  position: relative;
+  z-index: 10;
+  max-width: 700px;
+}
+.hero-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--turmeric);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-tag::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: var(--turmeric);
+}
+.hero-name {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: clamp(40px, 7vw, 72px);
+  color: white;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.hero-name span { color: var(--saffron); }
+.hero-sub {
+  font-family: 'Crimson Pro', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+.hero-cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.cta-primary {
+  background: var(--saffron);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.cta-primary:hover { background: var(--saffron-dark); transform: translateY(-1px); }
+.cta-secondary {
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  border: 0.5px solid rgba(255,255,255,0.2);
+  padding: 14px 28px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+.cta-secondary:hover { border-color: rgba(255,255,255,0.5); color: white; }
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+}
+.hero-stat-num {
+  font-family: 'Crimson Pro', serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--saffron);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-top: 3px;
+}
+
+/* ── SPECIALS TICKER ── */
+.specials-bar {
+  background: var(--saffron);
+  padding: 10px 0;
+  overflow: hidden;
+  position: relative;
+}
+.specials-track {
+  display: flex;
+  gap: 0;
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+}
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.specials-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 32px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: white;
+}
+.specials-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.5); }
+
+/* ── TODAY SPECIALS ── */
+.specials-section {
+  padding: 64px 48px;
+  background: var(--ink);
+}
+.section-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-eyebrow::after { content: ''; flex: 1; max-width: 60px; height: 0.5px; background: var(--saffron); opacity: 0.4; }
+.section-title {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  color: white;
+  margin-bottom: 40px;
+  line-height: 1.2;
+}
+.section-title em { color: var(--saffron); font-style: italic; }
+
+.specials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.special-card {
+  background: rgba(255,255,255,0.04);
+  border: 0.5px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 22px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.special-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--saffron);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+.special-card:hover { background: rgba(232,98,26,0.08); border-color: rgba(232,98,26,0.3); }
+.special-card:hover::before { transform: scaleX(1); }
+.special-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--turmeric);
+  margin-bottom: 8px;
+}
+.special-name {
+  font-family: 'Crimson Pro', serif;
+  font-size: 20px;
+  color: white;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+.special-desc {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.special-price {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--saffron);
+}
+.special-price span { font-size: 11px; opacity: 0.6; margin-left: 2px; }
+
+/* ── MENU SECTION ── */
+.menu-section {
+  padding: 64px 48px;
+  background: var(--cream);
+}
+.menu-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1.5px solid var(--line);
+  margin-bottom: 36px;
+  overflow-x: auto;
+}
+.menu-tab {
+  padding: 10px 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: rgba(26,18,8,0.4);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1.5px;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.menu-tab.active { color: var(--saffron); border-bottom-color: var(--saffron); }
+.menu-panel { display: none; }
+.menu-panel.active { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: white;
+  border-radius: 8px;
+  border: 0.5px solid var(--line);
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.menu-item:hover { border-color: var(--saffron); background: var(--saffron-light); }
+.menu-item-left { display: flex; align-items: center; gap: 10px; }
+.veg-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid;
+  flex-shrink: 0;
+}
+.veg-dot.veg { border-color: var(--leaf); background: var(--leaf); }
+.veg-dot.nonveg { border-color: var(--saffron); background: var(--saffron); }
+.menu-item-name { font-size: 12px; font-weight: 600; letter-spacing: 0.03em; }
+.menu-item-price {
+  font-family: 'Crimson Pro', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--saffron);
+}
+.menu-item-price::before { content: '₹'; font-size: 11px; }
+.popular-tag {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  background: var(--turmeric-light);
+  color: var(--turmeric);
+  padding: 2px 6px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+/* ── ORDER SIMULATION SECTION ── */
+.order-section {
+  padding: 64px 48px;
+  background: var(--cream2);
+}
+.order-demo-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.order-phone {
+  background: var(--ink);
+  border-radius: 28px;
+  padding: 16px;
+  border: 6px solid #2A2418;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+  position: relative;
+}
+.phone-notch {
+  width: 80px; height: 20px;
+  background: #1A1208;
+  border-radius: 0 0 12px 12px;
+  margin: 0 auto 12px;
+}
+.phone-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #075E54;
+  border-radius: 10px 10px 0 0;
+}
+.phone-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--saffron);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  font-family: 'Tiro Devanagari Hindi', serif;
+}
+.phone-contact { flex: 1; }
+.phone-name { font-size: 13px; font-weight: 600; color: white; }
+.phone-status { font-size: 10px; color: rgba(255,255,255,0.6); }
+
+.chat-area {
+  padding: 12px;
+  min-height: 280px;
+  background: #0B141A;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.chat-msg {
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.4s ease;
+}
+.chat-msg.visible { opacity: 1; transform: translateY(0); }
+.chat-msg.sent {
+  background: #005C4B;
+  color: rgba(255,255,255,0.9);
+  align-self: flex-end;
+  border-radius: 8px 8px 2px 8px;
+}
+.chat-msg.received {
+  background: #1F2C34;
+  color: rgba(255,255,255,0.85);
+  align-self: flex-start;
+  border-radius: 8px 8px 8px 2px;
+}
+.chat-msg.ai {
+  background: #0D2137;
+  color: rgba(255,255,255,0.85);
+  align-self: flex-start;
+  border-radius: 8px 8px 8px 2px;
+  border-left: 2px solid var(--saffron);
+}
+.chat-msg .msg-time { font-size: 9px; opacity: 0.4; margin-top: 3px; text-align: right; }
+.chat-msg .msg-ai-label { font-size: 9px; color: var(--saffron); margin-bottom: 4px; font-weight: 700; letter-spacing: 0.1em; }
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 10px 14px;
+  background: #1F2C34;
+  border-radius: 8px 8px 8px 2px;
+  align-self: flex-start;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.typing-indicator.visible { opacity: 1; }
+.typing-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingBounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-6px); background: var(--saffron); } }
+
+.phone-input-bar {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #1F2C34;
+  border-radius: 0 0 10px 10px;
+  align-items: center;
+}
+.phone-input {
+  flex: 1;
+  background: #2A3942;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 11px;
+  color: white;
+  outline: none;
+}
+.phone-send-btn {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: #00A884;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.order-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.order-info-title {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 28px;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.order-info-sub {
+  font-family: 'Crimson Pro', serif;
+  font-size: 15px;
+  font-style: italic;
+  color: rgba(26,18,8,0.5);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+.order-step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 0.5px solid var(--line);
+}
+.order-step:last-child { border-bottom: none; }
+.step-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--saffron-light);
+  border: 1.5px solid var(--saffron);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--saffron);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-title { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+.step-desc { font-size: 11px; color: rgba(26,18,8,0.55); line-height: 1.5; }
+
+.demo-btn {
+  background: var(--saffron);
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-top: 8px;
+  transition: all 0.2s;
+  width: 100%;
+}
+.demo-btn:hover { background: var(--saffron-dark); }
+.demo-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── ODIA SPECIAL SECTION ── */
+.odia-section {
+  padding: 64px 48px;
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+.odia-section::before {
+  content: 'ওড়িশা';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 200px;
+  color: rgba(255,255,255,0.02);
+  pointer-events: none;
+  line-height: 1;
+}
+.odia-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 48px;
+  align-items: center;
+}
+.odia-left {}
+.odia-right {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.odia-item {
+  background: rgba(255,255,255,0.04);
+  border: 0.5px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 14px;
+  transition: all 0.2s;
+}
+.odia-item:hover { background: rgba(232,98,26,0.1); border-color: rgba(232,98,26,0.3); }
+.odia-item-name {
+  font-family: 'Crimson Pro', serif;
+  font-size: 15px;
+  color: white;
+  margin-bottom: 4px;
+}
+.odia-item-price { font-size: 13px; color: var(--saffron); font-weight: 700; }
+.odia-item-price::before { content: '₹'; font-size: 10px; }
+
+/* ── CHATBOT WIDGET ── */
+.chatbot-widget {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+}
+.chatbot-bubble {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--saffron);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 20px rgba(232,98,26,0.4);
+  transition: all 0.2s;
+  animation: pulse 3s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 4px 20px rgba(232,98,26,0.4); }
+  50% { box-shadow: 0 4px 32px rgba(232,98,26,0.7); }
+}
+.chatbot-bubble:hover { transform: scale(1.08); }
+
+.chatbot-window {
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  width: 320px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+  max-height: 480px;
+}
+.chatbot-window.open { display: flex; }
+
+.chatbot-header {
+  background: var(--saffron);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chatbot-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.chatbot-name { font-size: 13px; font-weight: 700; color: white; }
+.chatbot-status { font-size: 10px; color: rgba(255,255,255,0.7); }
+.chatbot-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.chatbot-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f0ebe3;
+}
+.bot-msg, .user-msg-bot {
+  max-width: 85%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.bot-msg {
+  background: white;
+  color: var(--ink);
+  align-self: flex-start;
+  border-radius: 2px 10px 10px 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+.user-msg-bot {
+  background: var(--saffron);
+  color: white;
+  align-self: flex-end;
+  border-radius: 10px 10px 2px 10px;
+}
+.bot-typing {
+  display: flex;
+  gap: 4px;
+  padding: 10px 14px;
+  background: white;
+  border-radius: 2px 10px 10px 10px;
+  align-self: flex-start;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+.bot-typing-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--saffron);
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+.bot-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.bot-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+.chatbot-quick-replies {
+  padding: 10px 14px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-top: 0.5px solid var(--line);
+  background: white;
+}
+.quick-reply {
+  background: var(--saffron-light);
+  border: 0.5px solid var(--saffron);
+  color: var(--saffron-dark);
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Josefin Sans', sans-serif;
+}
+.quick-reply:hover { background: var(--saffron); color: white; }
+
+.chatbot-input-area {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 0.5px solid var(--line);
+  background: white;
+}
+.chatbot-input {
+  flex: 1;
+  border: 0.5px solid var(--line);
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 11px;
+  outline: none;
+  background: var(--cream);
+}
+.chatbot-input:focus { border-color: var(--saffron); }
+.chatbot-send {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--saffron);
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  padding: 40px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+}
+.footer-brand {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 22px;
+  color: var(--saffron);
+  margin-bottom: 8px;
+}
+.footer-sub {
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.6;
+}
+.footer-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 14px;
+}
+.footer-info-item {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 8px;
+  display: flex;
+  gap: 8px;
+  line-height: 1.5;
+}
+.footer-info-icon { opacity: 0.6; flex-shrink: 0; }
+.footer-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #25D366;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 4px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.footer-whatsapp-btn:hover { background: #128C7E; }
+
+/* ── AI DEMO BADGE ── */
+.ai-demo-banner {
+  background: linear-gradient(135deg, #1A1208, #2D1A08);
+  border: 1px solid var(--saffron);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 24px 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ai-demo-icon { font-size: 24px; }
+.ai-demo-text { flex: 1; }
+.ai-demo-title { font-size: 13px; font-weight: 700; color: var(--saffron); margin-bottom: 3px; }
+.ai-demo-sub { font-size: 11px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+.ai-demo-badge {
+  background: var(--saffron);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Pancha Phutana Rasoi</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#specials">Today's Specials</a></li>
+    <li><a href="#odia">Odia Special</a></li>
+    <li><a href="#order">Order Now</a></li>
+  </ul>
+  <button class="nav-order-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order on WhatsApp</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-mandala"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Authentic Odia & Indian Cuisine</div>
+    <h1 class="hero-name">Pancha<br><span>Phutana</span><br>Rasoi</h1>
+    <p class="hero-sub">Unit of Utkala Aroma · Sri Sai Complex<br>Chikkanayakanahalli, Bangalore</p>
+    <div class="hero-cta-row">
+      <button class="cta-primary" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+        🛵 Order Now
+      </button>
+      <button class="cta-secondary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+        View Full Menu
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">300+</div>
+        <div class="hero-stat-label">Daily Customers</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">50+</div>
+        <div class="hero-stat-label">Daily Orders</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">8018055343</div>
+        <div class="hero-stat-label">Order on WhatsApp</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS TICKER -->
+<div class="specials-bar">
+  <div class="specials-track">
+    <span class="specials-item">🔥 Today's Special<div class="specials-dot"></div></span>
+    <span class="specials-item">Chicken Kosha ₹220<div class="specials-dot"></div></span>
+    <span class="specials-item">Mutton Kasha ₹350<div class="specials-dot"></div></span>
+    <span class="specials-item">Crab Curry ₹399<div class="specials-dot"></div></span>
+    <span class="specials-item">Prawn Masala ₹330<div class="specials-dot"></div></span>
+    <span class="specials-item">Potala Rasa ₹170<div class="specials-dot"></div></span>
+    <span class="specials-item">Rasogolla Available Today 🍮<div class="specials-dot"></div></span>
+    <span class="specials-item">🔥 Today's Special<div class="specials-dot"></div></span>
+    <span class="specials-item">Chicken Kosha ₹220<div class="specials-dot"></div></span>
+    <span class="specials-item">Mutton Kasha ₹350<div class="specials-dot"></div></span>
+    <span class="specials-item">Crab Curry ₹399<div class="specials-dot"></div></span>
+    <span class="specials-item">Prawn Masala ₹330<div class="specials-dot"></div></span>
+    <span class="specials-item">Potala Rasa ₹170<div class="specials-dot"></div></span>
+    <span class="specials-item">Rasogolla Available Today 🍮<div class="specials-dot"></div></span>
+  </div>
+</div>
+
+<!-- TODAY'S SPECIALS -->
+<section class="specials-section" id="specials">
+  <div class="section-eyebrow">Chef's Picks Today</div>
+  <h2 class="section-title">Today's <em>Highlights</em></h2>
+  <div class="specials-grid">
+    <div class="special-card">
+      <div class="special-badge">🏆 Most Ordered</div>
+      <div class="special-name">Chicken Kosha</div>
+      <div class="special-desc">Rich, slow-cooked chicken in aromatic Bengali-style gravy. Ordered 3 times today already.</div>
+      <div class="special-price">220<span>/plate</span></div>
+    </div>
+    <div class="special-card">
+      <div class="special-badge">🦀 Seafood Special</div>
+      <div class="special-name">Crab Curry</div>
+      <div class="special-desc">Fresh crab in Odia-style masala gravy. Limited quantity available daily.</div>
+      <div class="special-price">399<span>/plate</span></div>
+    </div>
+    <div class="special-card">
+      <div class="special-badge">🐑 Meat Lover</div>
+      <div class="special-name">Mutton Kasha</div>
+      <div class="special-desc">Slow-cooked mutton with whole spices in thick, rich gravy. Odia soul food.</div>
+      <div class="special-price">350<span>/plate</span></div>
+    </div>
+    <div class="special-card">
+      <div class="special-badge">🌊 Odia Classic</div>
+      <div class="special-name">Potala Rasa</div>
+      <div class="special-desc">Pointed gourd in authentic Odia curry — a taste of home for every Odia in Bangalore.</div>
+      <div class="special-price">170<span>/plate</span></div>
+    </div>
+    <div class="special-card">
+      <div class="special-badge">🍤 Seafood</div>
+      <div class="special-name">Prawn Masala</div>
+      <div class="special-desc">Juicy prawns tossed in spiced tomato-onion masala. South Indian coastal style.</div>
+      <div class="special-price">330<span>/plate</span></div>
+    </div>
+    <div class="special-card">
+      <div class="special-badge">🍮 Dessert Today</div>
+      <div class="special-name">Rasogolla</div>
+      <div class="special-desc">Soft, spongy, sweet — authentic Odia Rasogolla available today. Don't miss it!</div>
+      <div class="special-price">25<span>/piece</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI DEMO BANNER -->
+<div class="ai-demo-banner">
+  <div class="ai-demo-icon">🤖</div>
+  <div class="ai-demo-text">
+    <div class="ai-demo-title">This website is managed by AI — updated automatically every day</div>
+    <div class="ai-demo-sub">The specials above were updated this morning from a single WhatsApp message. The chatbot bottom-right knows the full menu, timings, and can take your order. Powered by AiCoreTeam.</div>
+  </div>
+  <div class="ai-demo-badge">Live Demo</div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-eyebrow">Full Menu</div>
+  <h2 class="section-title" style="color:var(--ink);">Everything we <em style="color:var(--saffron);">cook</em></h2>
+
+  <div class="menu-tabs">
+    <div class="menu-tab active" onclick="showTab('starters-veg')">Starters (Veg)</div>
+    <div class="menu-tab" onclick="showTab('starters-nonveg')">Starters (Non-Veg)</div>
+    <div class="menu-tab" onclick="showTab('main-veg')">Main Course (Veg)</div>
+    <div class="menu-tab" onclick="showTab('main-nonveg')">Main Course (Non-Veg)</div>
+    <div class="menu-tab" onclick="showTab('rice-biryani')">Rice & Biryani</div>
+    <div class="menu-tab" onclick="showTab('thali')">Thali</div>
+  </div>
+
+  <div class="menu-panel active" id="tab-starters-veg">
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Crispy Corn</span></div><div class="menu-item-price">120</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Veg Ball Manchurian</span></div><div class="menu-item-price">160</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Gobi Manchurian</span></div><div class="menu-item-price">160</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Gobi Chilli</span></div><div class="menu-item-price">160</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Baby Corn Manchurian</span></div><div class="menu-item-price">170</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Baby Corn Chilli</span></div><div class="menu-item-price">170</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Veg Lollipop</span></div><div class="menu-item-price">190</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Mushroom Manchurian</span></div><div class="menu-item-price">190</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Chilli Mushroom</span></div><div class="menu-item-price">190</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Paneer Pakoda</span></div><div class="menu-item-price">180</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Chilli Paneer</span></div><div class="menu-item-price">200</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Ghee Roast Paneer</span></div><div class="menu-item-price">250</div></div>
+  </div>
+
+  <div class="menu-panel" id="tab-starters-nonveg">
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Chilli Chicken</span><span class="popular-tag">Popular</span></div><div class="menu-item-price">240</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Chicken Lollipop</span><span class="popular-tag">Popular</span></div><div class="menu-item-price">270</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Crispy Chicken</span></div><div class="menu-item-price">260</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Chicken Manchurian</span></div><div class="menu-item-price">240</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Dragon Chicken</span></div><div class="menu-item-price">270</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Burnt Garlic Chicken</span></div><div class="menu-item-price">250</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Chicken 65</span></div><div class="menu-item-price">250</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Fish Chilli</span></div><div class="menu-item-price">300</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Fish Finger</span></div><div class="menu-item-price">300</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Egg Chilli</span></div><div class="menu-item-price">170</div></div>
+  </div>
+
+  <div class="menu-panel" id="tab-main-veg">
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Paneer Butter Masala</span></div><div class="menu-item-price">230</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Palak Paneer</span></div><div class="menu-item-price">250</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Kadai Paneer</span></div><div class="menu-item-price">220</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Dal Tadka</span></div><div class="menu-item-price">130</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Dal Makhani</span></div><div class="menu-item-price">160</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Malai Kofta</span></div><div class="menu-item-price">300</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Navaratna Korma</span></div><div class="menu-item-price">300</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Chole</span></div><div class="menu-item-price">170</div></div>
+  </div>
+
+  <div class="menu-panel" id="tab-main-nonveg">
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Chicken Kosha</span><span class="popular-tag">🏆 #1</span></div><div class="menu-item-price">220</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Butter Chicken</span></div><div class="menu-item-price">250</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Kadai Chicken</span></div><div class="menu-item-price">250</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Mutton Kasha</span><span class="popular-tag">Popular</span></div><div class="menu-item-price">350</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Mutton Ghee Roast</span></div><div class="menu-item-price">400</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Prawn Masala</span></div><div class="menu-item-price">330</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Crab Curry</span></div><div class="menu-item-price">399</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Fish Curry</span></div><div class="menu-item-price">180</div></div>
+  </div>
+
+  <div class="menu-panel" id="tab-rice-biryani">
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Chicken Biryani</span><span class="popular-tag">Popular</span></div><div class="menu-item-price">250</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Chicken Biryani Boneless</span></div><div class="menu-item-price">280</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Mutton Biryani</span></div><div class="menu-item-price">350</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Veg Biryani</span></div><div class="menu-item-price">200</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Chicken Fried Rice</span></div><div class="menu-item-price">180</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Triple Schezwan Chicken Fried Rice</span><span class="popular-tag">Popular</span></div><div class="menu-item-price">200</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Veg Fried Rice</span></div><div class="menu-item-price">150</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Chilli Garlic Chicken Noodles</span></div><div class="menu-item-price">190</div></div>
+  </div>
+
+  <div class="menu-panel" id="tab-thali">
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Chicken Thali</span><span class="popular-tag">Best Value</span></div><div class="menu-item-price">270</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Mutton Thali</span></div><div class="menu-item-price">399</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Fish Thali</span></div><div class="menu-item-price">220</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Prawn Thali</span></div><div class="menu-item-price">350</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Crab Thali</span></div><div class="menu-item-price">399</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot nonveg"></div><span class="menu-item-name">Egg Thali</span></div><div class="menu-item-price">180</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Veg Thali</span></div><div class="menu-item-price">220</div></div>
+    <div class="menu-item"><div class="menu-item-left"><div class="veg-dot veg"></div><span class="menu-item-name">Pakhala (Odia Special)</span></div><div class="menu-item-price">250</div></div>
+  </div>
+</section>
+
+<!-- ODIA SPECIAL -->
+<section class="odia-section" id="odia">
+  <div class="odia-grid">
+    <div class="odia-left">
+      <div class="section-eyebrow" style="color:var(--turmeric);">Taste of Odisha</div>
+      <h2 class="section-title">Odia<br><em>Special</em></h2>
+      <p style="font-family:'Crimson Pro',serif;font-style:italic;color:rgba(255,255,255,0.45);font-size:15px;line-height:1.7;margin-top:12px;">The only restaurant in Chikkanayakanahalli serving authentic Odia home cooking. A taste of home for every Odia in Bangalore.</p>
+    </div>
+    <div class="odia-right">
+      <div class="odia-item"><div class="odia-item-name">Dalma</div><div class="odia-item-price">150</div></div>
+      <div class="odia-item"><div class="odia-item-name">Ghanta</div><div class="odia-item-price">150</div></div>
+      <div class="odia-item"><div class="odia-item-name">Potala Rasa</div><div class="odia-item-price">170</div></div>
+      <div class="odia-item"><div class="odia-item-name">Pakhala</div><div class="odia-item-price">250</div></div>
+      <div class="odia-item"><div class="odia-item-name">Poi Chingudi</div><div class="odia-item-price">200</div></div>
+      <div class="odia-item"><div class="odia-item-name">Dahi Bara Aludum</div><div class="odia-item-price">80</div></div>
+      <div class="odia-item"><div class="odia-item-name">Tomato Khata</div><div class="odia-item-price">80</div></div>
+      <div class="odia-item"><div class="odia-item-name">Saga Muga</div><div class="odia-item-price">80</div></div>
+      <div class="odia-item"><div class="odia-item-name">ChenaPoda</div><div class="odia-item-price">100</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER DEMO SECTION -->
+<section class="order-section" id="order">
+  <div class="section-eyebrow">How It Works</div>
+  <h2 class="section-title" style="color:var(--ink);margin-bottom:32px;">Order in <em style="color:var(--saffron);">seconds</em><br>on WhatsApp</h2>
+  <div class="order-demo-wrap">
+
+    <!-- PHONE MOCKUP -->
+    <div>
+      <div class="order-phone">
+        <div class="phone-notch"></div>
+        <div class="phone-header">
+          <div class="phone-avatar">P</div>
+          <div class="phone-contact">
+            <div class="phone-name">Pancha Phutana Rasoi</div>
+            <div class="phone-status" id="phone-status">Online</div>
+          </div>
+        </div>
+        <div class="chat-area" id="chat-area">
+          <div class="chat-msg received" id="msg1">
+            <div>🙏 Welcome to Pancha Phutana Rasoi! Today's specials: Chicken Kosha, Crab Curry, Mutton Kasha. What would you like to order?</div>
+            <div class="msg-time">Now</div>
+          </div>
+        </div>
+        <div class="phone-input-bar">
+          <input class="phone-input" id="phone-input" placeholder="Type your order..." />
+          <button class="phone-send-btn" onclick="sendDemoMessage()">➤</button>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:12px;font-size:11px;color:rgba(26,18,8,0.4);letter-spacing:0.05em;">
+        Try typing: "1 Chicken Kosha + 1 Dalma, Assetz A1-1041"
+      </div>
+    </div>
+
+    <!-- ORDER STEPS -->
+    <div class="order-info">
+      <div>
+        <div class="order-info-title">No app. No login.<br>Just WhatsApp.</div>
+        <div class="order-info-sub">The way ordering should work — as simple as messaging a friend.</div>
+      </div>
+      <div class="order-step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Message your order</div>
+          <div class="step-desc">Type what you want and your flat/apartment number. That's it. Plain language, no format needed.</div>
+        </div>
+      </div>
+      <div class="order-step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">AI confirms instantly</div>
+          <div class="step-desc">Get an itemised bill with total in seconds. AI knows the full menu and current prices.</div>
+        </div>
+      </div>
+      <div class="order-step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Pay via UPI</div>
+          <div class="step-desc">Click the payment link. Pay via Google Pay, PhonePe, or any UPI app. Done.</div>
+        </div>
+      </div>
+      <div class="order-step">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">Hot food at your door</div>
+          <div class="step-desc">Get live delivery updates. Your food arrives fresh. No calls needed.</div>
+        </div>
+      </div>
+      <a href="https://wa.me/918018055343?text=Hi!%20I%20want%20to%20order%20from%20Pancha%20Phutana%20Rasoi" target="_blank" class="demo-btn" style="text-decoration:none;display:block;text-align:center;">
+        📱 Order on WhatsApp Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Pancha Phutana Rasoi</div>
+    <div class="footer-sub">Unit of Utkala Aroma<br>Authentic Odia & Indian Cuisine<br>Chikkanayakanahalli, Bangalore</div>
+  </div>
+  <div>
+    <div class="footer-section-title">Find Us</div>
+    <div class="footer-info-item"><span class="footer-info-icon">📍</span>Sri Sai Complex, Chikkanayakanahalli, Bangalore</div>
+    <div class="footer-info-item"><span class="footer-info-icon">📞</span>8018055343</div>
+    <div class="footer-info-item"><span class="footer-info-icon">🕐</span>Open daily — check WhatsApp for today's timings</div>
+    <a href="https://wa.me/918018055343" target="_blank" class="footer-whatsapp-btn">
+      💬 Chat on WhatsApp
+    </a>
+  </div>
+  <div>
+    <div class="footer-section-title">Quick Order</div>
+    <div class="footer-info-item" style="flex-direction:column;gap:4px;">
+      <span style="color:rgba(255,255,255,0.7);font-size:12px;line-height:1.7;">
+        Message us on WhatsApp with your order and flat number. We deliver to Assetz, Mythri Sapphire, and nearby apartments.
+      </span>
+    </div>
+    <div style="margin-top:12px;font-size:10px;color:rgba(255,255,255,0.2);letter-spacing:0.1em;text-transform:uppercase;">Powered by AiCoreTeam · AI-managed website</div>
+  </div>
+</footer>
+
+<!-- CHATBOT WIDGET -->
+<div class="chatbot-widget">
+  <div class="chatbot-window" id="chatbot-window">
+    <div class="chatbot-header">
+      <div class="chatbot-avatar">🍛</div>
+      <div>
+        <div class="chatbot-name">Pancha Phutana Rasoi</div>
+        <div class="chatbot-status">AI Assistant · Always Online</div>
+      </div>
+      <button class="chatbot-close" onclick="toggleChat()">×</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="bot-msg">🙏 Namaste! I'm the AI assistant for Pancha Phutana Rasoi. I know our full menu, today's specials, timings, and can help you place an order! How can I help you?</div>
+    </div>
+    <div class="chatbot-quick-replies">
+      <button class="quick-reply" onclick="askBot("What's today's special?")">Today's special?</button>
+      <button class="quick-reply" onclick="askBot("Do you deliver?")">Delivery?</button>
+      <button class="quick-reply" onclick="askBot("What time do you open?")">Timings?</button>
+      <button class="quick-reply" onclick="askBot("Is Pakhala available?")">Pakhala?</button>
+    </div>
+    <div class="chatbot-input-area">
+      <input class="chatbot-input" id="chatbot-input" placeholder="Ask anything about our menu..." onkeypress="if(event.key==='Enter')sendChatMessage()" />
+      <button class="chatbot-send" onclick="sendChatMessage()">➤</button>
+    </div>
+  </div>
+  <button class="chatbot-bubble" onclick="toggleChat()">🍛</button>
+</div>
+
+<script>
+// ── MENU TABS ──
+function showTab(id) {
+  document.querySelectorAll('.menu-tab').forEach((t,i) => {
+    const panels = ['starters-veg','starters-nonveg','main-veg','main-nonveg','rice-biryani','thali'];
+    t.classList.toggle('active', panels[i] === id);
+  });
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+}
+
+// ── CHAT DEMO ──
+const demoResponses = {
+  default: [
+    { type: 'ai', text: "Got it! Let me check that for you... 🔍" },
+    { type: 'ai', text: "Here's what I found on our menu! You can order by WhatsApp: wa.me/918018055343" }
+  ]
+};
+
+let chatStep = 0;
+const orderFlow = [
+  { sender: 'user', text: null },
+  { sender: 'typing', duration: 1500 },
+  { sender: 'ai', text: "Got your order! Let me calculate the total... 🧮" },
+  { sender: 'typing', duration: 1000 },
+  { sender: 'ai', text: "✅ Order Confirmed!\n\nYour order:\n• Chicken Kosha — ₹220\n• Dalma — ₹150\n\nDelivery to: Assetz A1-1041\nTotal: ₹370\n\nPay here 👇\n[Pay ₹370 via UPI]" },
+  { sender: 'typing', duration: 800 },
+  { sender: 'ai', text: "🎉 Payment received! Your order is being prepared.\n\nEstimated time: 30-35 minutes\n\nWe'll message you when it's out for delivery! 🛵" }
+];
+
+function sendDemoMessage() {
+  const input = document.getElementById('phone-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  addChatMsg('sent', text);
+  input.value = '';
+
+  const typingEl = addTyping();
+  setTimeout(() => {
+    typingEl.remove();
+    if (text.toLowerCase().includes('kosha') || text.toLowerCase().includes('chicken') || text.toLowerCase().includes('order')) {
+      addChatMsg('ai', "✅ Order Received!\n\nChecking your order:\n• Chicken Kosha — ₹220\n• Dalma — ₹150\n\nDelivery to: Assetz A1-1041\n💰 Total: ₹370\n\nClick to pay 👇\n[Pay ₹370 via UPI]");
+      setTimeout(() => {
+        addChatMsg('ai', "🎉 Once paid, your order goes straight to the kitchen!\nEstimated delivery: 30-35 mins 🛵");
+      }, 1500);
+    } else if (text.toLowerCase().includes('special') || text.toLowerCase().includes('aaj')) {
+      addChatMsg('ai', "🔥 Today's Specials:\n\n• Chicken Kosha — ₹220\n• Mutton Kasha — ₹350\n• Crab Curry — ₹399\n• Prawn Masala — ₹330\n• Potala Rasa — ₹170\n• 🍮 Rasogolla — ₹25/pc\n\nWhat would you like to order?");
+    } else if (text.toLowerCase().includes('time') || text.toLowerCase().includes('open') || text.toLowerCase().includes('timing')) {
+      addChatMsg('ai', "🕐 We're open for lunch and dinner daily!\n\nLunch: 11:30am – 3pm\nDinner: 6:30pm – 10pm\n\nCheck our WhatsApp for today's kitchen status.");
+    } else if (text.toLowerCase().includes('pakhala') || text.toLowerCase().includes('odia') || text.toLowerCase().includes('dalma')) {
+      addChatMsg('ai', "🌾 Odia Specials available today!\n\n• Dalma — ₹150\n• Potala Rasa — ₹170\n• Pakhala (Odia Special) — ₹250\n• Ghanta — ₹150\n• Dahi Bara Aludum — ₹80\n\nGhar ka khaana, Bangalore mein! 🙏");
+    } else {
+      addChatMsg('ai', "Thanks for your message! 🙏\n\nI can help with:\n• Today's specials\n• Menu & prices\n• Placing an order\n• Delivery timings\n\nWhat would you like?");
+    }
+  }, 1400);
+}
+
+function addChatMsg(type, text) {
+  const area = document.getElementById('chat-area');
+  const msg = document.createElement('div');
+  msg.className = `chat-msg ${type === 'sent' ? 'sent' : 'ai'}`;
+  if (type === 'ai') {
+    msg.innerHTML = `<div class="msg-ai-label">🤖 AI</div>${text.replace(/\n/g,'<br>')}`;
+  } else {
+    msg.textContent = text;
+  }
+  area.appendChild(msg);
+  setTimeout(() => msg.classList.add('visible'), 50);
+  area.scrollTop = area.scrollHeight;
+  return msg;
+}
+
+function addTyping() {
+  const area = document.getElementById('chat-area');
+  const el = document.createElement('div');
+  el.className = 'typing-indicator visible';
+  el.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+  area.appendChild(el);
+  area.scrollTop = area.scrollHeight;
+  return el;
+}
+
+document.getElementById('phone-input').addEventListener('keypress', e => {
+  if (e.key === 'Enter') sendDemoMessage();
+});
+
+// ── CHATBOT ──
+let chatOpen = false;
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chatbot-window').classList.toggle('open', chatOpen);
+}
+
+const botKnowledge = {
+  "special": "🔥 Today's highlights:\n• Chicken Kosha ₹220 (most ordered!)\n• Mutton Kasha ₹350\n• Crab Curry ₹399\n• Potala Rasa ₹170\n• Rasogolla ₹25/pc 🍮",
+  "deliver": "🛵 Yes! We deliver to Assetz, Mythri Sapphire, and nearby apartments in Chikkanayakanahalli. Minimum order ₹150.",
+  "time|open|timing|hour": "🕐 We're open:\nLunch: 11:30am – 3pm\nDinner: 6:30pm – 10pm\n\nKitchen closure is announced on WhatsApp.",
+  "pakhala|odia|dalma|ghanta": "🌾 Our Odia Specials:\n• Dalma ₹150\n• Pakhala ₹250\n• Ghanta ₹150\n• Potala Rasa ₹170\n• Poi Chingudi ₹200\n\nAuthentic taste of Odisha in Bangalore! 🙏",
+  "biryani": "🍚 Biryani options:\n• Chicken Biryani ₹250\n• Chicken Biryani Boneless ₹280\n• Mutton Biryani ₹350\n• Egg Biryani ₹220\n• Veg Biryani ₹200",
+  "chicken kosha|kosha": "🏆 Chicken Kosha is our #1 bestseller!\nRich, slow-cooked chicken in thick Bengali-style gravy.\nPrice: ₹220\n\nOrder: wa.me/918018055343",
+  "order|how": "📱 Ordering is simple!\nJust WhatsApp us at 8018055343:\n1. Type your items\n2. Add your flat number\n3. We confirm + send UPI link\n4. Pay & get hot food delivered! 🛵",
+  "price|cost|rate": "Our prices range from ₹50 (Plain Rice) to ₹400 (Mutton Ghee Roast). Most mains are ₹150-₹350. Check the menu section above!",
+  "vegetarian|veg": "🌿 Veg options:\n• Starters from ₹120 (Crispy Corn)\n• Paneer dishes ₹220-₹250\n• Dal Tadka ₹130\n• Veg Thali ₹220\n• Veg Biryani ₹200",
+  "mutton": "🐑 Mutton options:\n• Mutton Kasha ₹350\n• Mutton Ghee Roast ₹400\n• Mutton Dopyaza ₹400\n• Mutton Biryani ₹350\n• Mutton Thali ₹399",
+};
+
+function askBot(question) {
+  document.getElementById('chatbot-input').value = question;
+  sendChatMessage();
+}
+
+function sendChatMessage() {
+  const input = document.getElementById('chatbot-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+
+  const msgs = document.getElementById('chatbot-messages');
+  const userMsg = document.createElement('div');
+  userMsg.className = 'user-msg-bot';
+  userMsg.textContent = text;
+  msgs.appendChild(userMsg);
+
+  const typing = document.createElement('div');
+  typing.className = 'bot-typing';
+  typing.innerHTML = '<div class="bot-typing-dot"></div><div class="bot-typing-dot"></div><div class="bot-typing-dot"></div>';
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  setTimeout(() => {
+    typing.remove();
+    const botMsg = document.createElement('div');
+    botMsg.className = 'bot-msg';
+
+    let response = "I can help with menu, specials, timings, delivery, and ordering! Try asking about 'today's special', 'biryani', 'Odia food', or 'how to order'. 🙏";
+    const lower = text.toLowerCase();
+    for (const [key, val] of Object.entries(botKnowledge)) {
+      if (key.split('|').some(k => lower.includes(k))) {
+        response = val;
+        break;
+      }
+    }
+
+    botMsg.innerHTML = response.replace(/\n/g,'<br>');
+    msgs.appendChild(botMsg);
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1200);
+}
+
+// Auto-show chat after 4 seconds
+setTimeout(() => {
+  if (!chatOpen) {
+    toggleChat();
+    setTimeout(() => {
+      const msgs = document.getElementById('chatbot-messages');
+      const msg = document.createElement('div');
+      msg.className = 'bot-msg';
+      msg.innerHTML = "👋 Psst! Today's most ordered dish is <strong>Chicken Kosha ₹220</strong>. Want to place an order? It's super easy on WhatsApp!";
+      msgs.appendChild(msg);
+      msgs.scrollTop = msgs.scrollHeight;
+    }, 500);
+  }
+}, 4000);
+
+// Make first chat message visible
+setTimeout(() => {
+  document.getElementById('msg1').classList.add('visible');
+}, 500);
+</script>
+
+</body>
+</html>
